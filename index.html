@@ -8,7 +8,7 @@
 <title>Trium · CRM com IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Plus+Jakarta+Sans:wght@500..800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0A1426;--navy-2:#0F1B31;--noite:#050B18;--azul:#335CFF;--azul-2:#1D4FE0;--ceu:#8FB6FF;--gelo:#DCE7FF;
@@ -25,8 +25,10 @@ a{color:var(--azul)}
 .wrap{max-width:var(--largura);margin:0 auto;padding:0 40px}
 @media (min-width:1760px){body{zoom:1.12}}
 @media (min-width:2200px){body{zoom:1.3}}
-h1,h2,h3{font-family:var(--f-titulo);margin:0;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h1,h2{font-family:var(--f-titulo);letter-spacing:-.025em}
+h3{font-family:var(--f-texto);letter-spacing:-.02em}
+h2{font-size:clamp(32px,3.6vw,48px);font-weight:700}
 .sub{margin:14px 0 0;font-size:18px;line-height:1.6;color:var(--texto);max-width:60ch;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px var(--f-texto);text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
 .btn:active{transform:scale(.98)}
@@ -53,7 +55,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 .acoes .btn{min-height:44px;font-size:15px;padding:0 18px}
 .hamb{display:none;width:44px;height:44px;border-radius:12px;border:1px solid rgba(143,182,255,.25);background:none;color:#fff;cursor:pointer;place-items:center}
 .gaveta{display:none;border-top:1px solid rgba(143,182,255,.12);padding:12px 18px 20px}
-.gaveta a{display:block;color:#fff;text-decoration:none;font:600 18px var(--f-titulo);padding:12px 0}
+.gaveta a{display:block;color:#fff;text-decoration:none;font:600 18px var(--f-texto);padding:12px 0}
 .gaveta .btn{width:100%;margin-top:8px}
 .menu.aberto .gaveta{display:block}
 @media (max-width:900px){.links,.acoes .btn-sec-m{display:none}.hamb{display:grid}}
@@ -79,7 +81,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 :root{--sobra:clamp(150px,20vw,300px)}
 .selo{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(143,182,255,.1);border:1px solid rgba(143,182,255,.22);font-size:14px;font-weight:500;color:var(--gelo)}
 .selo b{background:var(--azul);color:#fff;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px}
-.capa h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;margin:26px auto 0;max-width:14ch}
+.capa h1{font-size:clamp(44px,6.4vw,84px);font-weight:750;margin:26px auto 0;max-width:14ch}
 .capa h1 em{font-style:normal;color:var(--ceu)}
 .capa .sub{color:#C9D6EE;margin:20px auto 0;font-size:clamp(17px,1.5vw,20px);max-width:52ch}
 .capa-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
@@ -129,7 +131,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 <style>
 .dor{background:#fff;border-bottom:1px solid var(--linha);padding:calc(var(--sobra) + 80px) 0 72px}
 .dor .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.dor h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.dor h3{font-size:20px;font-weight:650;letter-spacing:-.02em}
 .dor p{margin:8px 0 0;color:var(--texto);font-size:15.5px;text-wrap:pretty}
 .dor .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--tint);margin-bottom:16px}
 @media (max-width:900px){.dor .grade{grid-template-columns:minmax(0,1fr);gap:28px}}
@@ -150,7 +152,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 .blocos{display:flex;flex-direction:column;gap:136px;margin-top:88px}
 .bloco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .bloco.inv{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.bloco.inv .txt{order:2}
-.bloco h3{font-size:clamp(28px,2.7vw,42px);font-weight:800}
+.bloco h3{font-size:clamp(26px,2.5vw,38px);font-weight:650}
 .bloco .txt p{margin:18px 0 0;color:var(--texto);font-size:18.5px;line-height:1.6;text-wrap:pretty}
 .bloco ul{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:13px}
 .bloco li{display:flex;gap:12px;align-items:flex-start;font-size:17px;font-weight:500}.bloco li svg{flex:none;margin-top:4px}
@@ -200,7 +202,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 .iara .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
 .iara .sub{color:#C9D6EE}
 .capac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:44px}
-.capac b{display:block;font:700 18px var(--f-titulo);letter-spacing:-.01em}
+.capac b{display:block;font:650 18px var(--f-texto);letter-spacing:-.01em}
 .capac span{display:block;color:#B9C7E6;font-size:16px;margin-top:6px}
 .cel{width:min(380px,100%);margin:0 auto;border-radius:46px;background:#0B1530;padding:11px;box-shadow:0 0 0 2px rgba(143,182,255,.25),0 50px 100px -30px rgba(0,0,0,.8)}
 .tela{border-radius:36px;overflow:hidden;background:#F2F5FB;color:var(--tinta);min-height:720px;display:flex;flex-direction:column}
@@ -251,7 +253,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 .tab-comp table{width:100%;border-collapse:collapse;font-size:15.5px}
 .tab-comp th,.tab-comp td{padding:16px 22px;text-align:left;border-bottom:1px solid var(--linha)}
 .tab-comp tr:last-child td{border-bottom:0}
-.tab-comp thead th{background:var(--claro);font:700 15px var(--f-titulo)}
+.tab-comp thead th{background:var(--claro);font:650 15px var(--f-texto)}
 .tab-comp th.t,.tab-comp td.t{background:var(--tint);text-align:center;width:22%}
 .tab-comp td.o{text-align:center;width:22%;color:var(--mudo)}
 .tab-comp thead th.o{text-align:center}
@@ -279,20 +281,20 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 .quem{background:var(--claro)}
 .segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
 .seg{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:26px}
-.seg h3{font-size:20px;font-weight:700;margin-top:16px}
+.seg h3{font-size:21px;font-weight:650;margin-top:20px}
 .seg p{margin:8px 0 0;color:var(--texto);font-size:15px}
-.seg .ic{width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
+.seg .ic{width:56px;height:56px;border-radius:16px;background:var(--tint);display:grid;place-items:center}
 @media (max-width:1000px){.segs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.segs{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}.seg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:18px}.seg .ic{grid-row:span 2}.seg h3{margin-top:0;font-size:18px}.seg p{margin:0}}
+@media (max-width:560px){.segs{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}.seg{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 14px;padding:18px}.seg .ic{grid-row:span 2;width:52px;height:52px;border-radius:14px}.seg h3{margin-top:0;font-size:18px}.seg p{margin:0}}
 </style>
 <section class="secao quem" id="para-quem">
   <div class="wrap">
     <div class="cab div revela"><h2>Começa pequena. Cresce com você.</h2><p class="sub">Para empresas que vendem pelo WhatsApp e querem parar de perder cliente no caminho.</p></div>
     <div class="segs">
-      <div class="seg revela"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/></svg></span><h3>Indústria</h3><p>Orçamento técnico, representantes e pós-venda do pedido à entrega.</p></div>
-      <div class="seg revela"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2H7.5a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><h3>Comércio</h3><p>Resposta na hora pelo WhatsApp e cliente que volta a comprar.</p></div>
-      <div class="seg revela"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Serviços</h3><p>Agenda, proposta e acompanhamento num fluxo só, sem planilha.</p></div>
-      <div class="seg revela"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L3 19h18z"/><path d="M12 3v16M7.5 11h9"/></svg></span><h3>Locação e eventos</h3><p>Datas, medidas e locais organizados para responder antes do concorrente.</p></div>
+      <div class="seg revela"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span><h3>Indústria</h3><p>Orçamento técnico, representantes e pós-venda do pedido à entrega.</p></div>
+      <div class="seg revela"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2 2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><h3>Comércio</h3><p>Resposta na hora pelo WhatsApp e cliente que volta a comprar.</p></div>
+      <div class="seg revela"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><h3>Serviços</h3><p>Agenda, proposta e acompanhamento num fluxo só, sem planilha.</p></div>
+      <div class="seg revela"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/></svg></span><h3>Locação e eventos</h3><p>Datas, medidas e locais organizados para responder antes do concorrente.</p></div>
     </div>
   </div>
 </section>
@@ -308,9 +310,9 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 .plano{position:relative;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:30px 26px;display:flex;flex-direction:column;gap:14px}
 .plano.top{background:var(--navy);color:#fff;border-color:var(--navy)}
 .plano .tag{position:absolute;top:-12px;left:26px;background:var(--azul);color:#fff;font-size:12.5px;font-weight:600;padding:4px 12px;border-radius:999px}
-.plano h3{font-size:24px;font-weight:800}
+.plano h3{font-size:23px;font-weight:650}
 .plano .q{margin:0;font-size:15px;color:var(--texto)}.plano.top .q,.plano.top .nota{color:#B9C7E6}
-.valor{font:800 44px var(--f-titulo);letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.valor{font:650 44px var(--f-titulo);letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .valor small{font:500 15px var(--f-texto);letter-spacing:0;color:var(--texto)}.plano.top .valor small{color:#B9C7E6}
 .nota{font-size:13.5px;color:var(--mudo);min-height:20px}
 .usu{padding:11px 14px;border-radius:12px;background:var(--tint);font-size:14px;font-weight:600}.plano.top .usu{background:rgba(143,182,255,.12)}
@@ -318,7 +320,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 .plano li{display:flex;gap:10px;align-items:flex-start}.plano li svg{flex:none;margin-top:4px}
 .plano .btn{margin-top:auto;width:100%}
 .implanta{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:26px 30px;border-radius:24px;background:var(--claro);border:1px solid var(--linha)}
-.implanta h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.implanta h3{font-size:20px;font-weight:650;margin-bottom:6px}
 .implanta p{margin:0;max-width:680px;color:var(--texto);font-size:15.5px}
 @media (max-width:1000px){.grade-planos{grid-template-columns:minmax(0,1fr);max-width:560px}}
 @media (max-width:640px){.valor{font-size:40px}.implanta{padding:22px}.implanta .btn{width:100%}}
@@ -394,7 +396,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
     </div>
     <div class="cartao revela">
       <form id="form" novalidate>
-        <div><b style="font:800 24px var(--f-titulo);letter-spacing:-.02em">Quero ser avisado</b><div style="color:var(--mudo);font-size:14.5px">Sem custo e sem compromisso.</div></div>
+        <div><b style="font:650 23px var(--f-texto);letter-spacing:-.02em">Quero ser avisado</b><div style="color:var(--mudo);font-size:14.5px">Sem custo e sem compromisso.</div></div>
         <div class="gf">
           <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
           <div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" required></div>
@@ -408,7 +410,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
         <button class="btn btn-pri" type="submit" id="enviar" style="width:100%">Quero ser avisado</button>
       </form>
       <div id="sucesso" hidden>
-        <b style="font:800 26px var(--f-titulo);letter-spacing:-.02em" id="sucessoTitulo">Você está na lista!</b>
+        <b style="font:650 25px var(--f-texto);letter-spacing:-.02em" id="sucessoTitulo">Você está na lista!</b>
         <p style="margin:10px 0 0;color:var(--texto)">Vamos avisar por e-mail e por WhatsApp quando a Trium estiver chegando. Enquanto isso, acompanhe no Instagram <b>@triumsistemas</b>.</p>
         <button type="button" id="outro" class="btn btn-sec" style="margin-top:16px">Cadastrar outra pessoa</button>
       </div>
@@ -419,7 +421,7 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:800}
 <style>
 .perguntas .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
 .pergunta{border-bottom:1px solid var(--linha)}
-.pergunta button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;cursor:pointer;font:700 18px var(--f-titulo);color:var(--tinta);text-align:left;min-height:64px;letter-spacing:-.01em}
+.pergunta button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;cursor:pointer;font:600 18px var(--f-texto);color:var(--tinta);text-align:left;min-height:64px;letter-spacing:-.01em}
 .pergunta .s{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--tint);color:var(--azul);font-size:20px;transition:transform .3s}
 .pergunta.aberta .s{transform:rotate(45deg)}
 .resp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}
