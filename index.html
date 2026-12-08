@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050B18">
+<meta name="description" content="Trium: CRM com IA que junta o WhatsApp, o funil de vendas e a Iara num lugar só. Lançamento em janeiro de 2027.">
+<title>Site Trium enxuto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DESIGN SYSTEM TRIUM
+   Conceito: tudo no lugar certo. Fundo azul-noite, luz azul,
+   partículas que viram o logo. Tudo parte destas variáveis.
+   ========================================================= */
+:root{
+  --noite:#050B18; --noite-2:#0A1426; --noite-3:#0F1A30;
+  --azul:#335CFF; --azul-escuro:#1A3FD0; --ceu:#8FB6FF; --gelo:#DCE7FF;
+  --tinta:#0A1426; --texto:#4A5770; --mudo:#8FA0C2; --linha:#E1E7F0; --claro:#F5F8FD; --branco:#FFFFFF;
+  --ok:#0F7A55; --ok-claro:#E2F6EC; --erro:#B42323; --erro-claro:#FDE8E8;
+  /* mesmas fontes do CRM: Plus Jakarta Sans no logo e nos títulos, Inter no texto */
+  --fonte-titulo:"Plus Jakarta Sans",system-ui,sans-serif;
+  --fonte-texto:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* espaçamento em escala de 4 */
+  --e1:4px; --e2:8px; --e3:12px; --e4:16px; --e5:24px; --e6:32px; --e7:48px; --e8:64px; --e9:96px; --e10:128px;
+  --raio-s:12px; --raio-m:20px; --raio-l:30px; --raio-pill:999px;
+  --sombra-luz:0 18px 44px -14px rgba(51,92,255,.85);
+  --sombra-card:0 30px 70px -30px rgba(5,11,24,.45);
+  --largura:1240px;
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --easing:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--noite)}
+body{font-family:var(--fonte-texto);font-feature-settings:"cv11";color:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.6}
+img,svg{max-width:100%}
+a{color:var(--azul)}
+:focus-visible{outline:2px solid var(--ceu);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--largura);margin:0 auto;padding:0 var(--e6)}
+.titulo{font-family:var(--fonte-titulo);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+.destaque{font-style:italic;background:linear-gradient(100deg,var(--ceu),#5A80FF 55%,var(--azul));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.destaque-escuro{font-style:italic;background:linear-gradient(100deg,var(--azul),var(--azul-escuro));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.chapeu{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:0}
+.texto{margin:0;font-size:18px;line-height:1.65;text-align:justify;hyphens:auto}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:var(--raio-pill);font-family:inherit;font-weight:800;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--easing),box-shadow .25s var(--easing),background .25s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.btn-luz{background:linear-gradient(100deg,var(--ceu),#5A80FF 45%,var(--azul));color:#04102B;box-shadow:0 0 0 1px rgba(143,182,255,.4),var(--sombra-luz)}
+.btn-luz:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(143,182,255,.7),0 26px 56px -14px rgba(51,92,255,1)}
+.btn-luz:active{transform:translateY(0) scale(.98)}
+.btn-vidro{color:#fff;border:1px solid rgba(143,182,255,.3);background:rgba(255,255,255,.05)}
+.btn-vidro:hover{background:rgba(255,255,255,.11)}
+.btn .seta{transition:transform .25s var(--easing)}
+.btn:hover .seta{transform:translateX(4px)}
+
+/* ---------- menu ---------- */
+.menu{position:fixed;z-index:50;top:calc(var(--sat) + 14px);left:0;right:0;padding:0 14px;pointer-events:none}
+.menu-barra{pointer-events:auto;max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 20px;border-radius:var(--raio-pill);background:rgba(8,16,34,.62);border:1px solid rgba(143,182,255,.18);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);transition:background .3s}
+.menu.rolou .menu-barra{background:rgba(8,16,34,.86)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.marca b{font-family:var(--fonte-titulo);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.menu-links{display:flex;gap:4px}
+.menu-links a{color:#B9C7E6;text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 14px;border-radius:var(--raio-pill);transition:background .2s,color .2s}
+.menu-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.menu-acoes{display:flex;align-items:center;gap:8px}
+.menu-acoes .btn{min-height:44px;font-size:14.5px;padding:0 20px}
+.hamb{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(143,182,255,.25);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;place-items:center}
+.gaveta{position:fixed;inset:0;z-index:60;background:rgba(5,11,24,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);display:flex;flex-direction:column;padding:calc(var(--sat) + 90px) 28px calc(var(--sab) + 32px);gap:8px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.gaveta.aberta{opacity:1;visibility:visible}
+.gaveta a.item{font-family:var(--fonte-titulo);font-size:40px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:-.03em;padding:6px 0}
+.gaveta .btn{margin-top:auto;width:100%}
+.gaveta-fechar{position:absolute;top:calc(var(--sat) + 22px);right:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(143,182,255,.25);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+
+/* ---------- cena 3D ---------- */
+#cena{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+.luz-fundo{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(50% 45% at 78% 22%,rgba(51,92,255,.38),transparent 70%),radial-gradient(35% 35% at 92% 70%,rgba(143,182,255,.16),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(26,63,208,.22),transparent 70%)}
+.fallback-luz{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 50% at 75% 25%,rgba(51,92,255,.45),transparent 70%),radial-gradient(40% 40% at 25% 70%,rgba(143,182,255,.2),transparent 70%)}
+.secao{position:relative;z-index:1}
+.escura{color:#fff}
+.solida{background:var(--noite)}
+.clara{background:var(--claro)}
+
+/* ---------- capa ---------- */
+.capa{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--sat) + 140px) 0 var(--e9)}
+.capa .wrap{display:flex;flex-direction:column;gap:var(--e5)}
+.selo{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;height:36px;padding:0 16px 0 6px;border-radius:var(--raio-pill);background:rgba(143,182,255,.1);border:1px solid rgba(143,182,255,.22);color:var(--gelo);font-size:13.5px;font-weight:700}
+.selo{max-width:100%}.selo span{white-space:nowrap;flex:none;height:26px;padding:0 10px;border-radius:var(--raio-pill);background:var(--azul);color:#fff;display:inline-flex;align-items:center;font-size:12px;font-weight:800}
+.capa h1{font-size:clamp(52px,9vw,128px);max-width:11ch}
+.capa .texto{color:#B9C7E6;max-width:560px;font-size:clamp(17px,1.6vw,20px)}
+.capa-botoes{display:flex;flex-wrap:wrap;gap:12px}
+.rolar{display:flex;align-items:center;gap:12px;color:var(--mudo);font-size:14px;font-weight:600;margin-top:var(--e6)}
+.rolar i{width:24px;height:38px;border-radius:14px;border:2px solid rgba(143,182,255,.4);position:relative}
+.rolar i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ceu);animation:rolar 1.8s var(--easing) infinite}
+@keyframes rolar{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* ---------- hoje → com a Trium (fixada) ---------- */
+.ordem{height:100vh;height:100svh;display:flex;align-items:center}
+.ordem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;height:100%}
+.ordem-textos{position:relative;height:300px}
+.ordem-passo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:var(--e4);opacity:0;visibility:hidden}
+.ordem-passo:first-child{visibility:visible}
+.ordem-passo:first-child{opacity:1}
+.ordem-passo .numero{font-family:var(--fonte-titulo);font-weight:800;color:var(--ceu);font-size:15px;letter-spacing:.2em}
+.ordem-passo h2{font-size:clamp(40px,5.2vw,72px)}
+.ordem-passo p{margin:0;color:#B9C7E6;font-size:18px;max-width:440px;text-align:justify;hyphens:auto}
+.ordem-barra{position:absolute;left:0;bottom:-44px;display:flex;gap:8px}
+.ordem-barra span{width:56px;height:4px;border-radius:4px;background:rgba(143,182,255,.18);overflow:hidden}
+.ordem-barra i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ceu),var(--azul))}
+.ordem-logo-estatico{display:none}
+
+/* ---------- produto (bento) ---------- */
+.produto{padding:var(--e10) 0;background:linear-gradient(180deg,#EAF0FF 0%,var(--claro) 35%,#fff 100%);overflow:hidden}
+.cabeca{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--e5);margin-bottom:var(--e8)}
+.cabeca .titulo{font-size:clamp(38px,5vw,64px);max-width:700px}
+.cabeca .texto{max-width:420px;color:var(--texto)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.b{border-radius:var(--raio-l);padding:var(--e6);display:flex;flex-direction:column;gap:var(--e3);position:relative;overflow:hidden;min-height:240px}
+.b h3{margin:0;font-family:var(--fonte-titulo);font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.b p{margin:0;font-size:15px;line-height:1.6;text-align:justify;hyphens:auto}
+.b-1{grid-column:span 3;background:var(--noite-2);color:#fff;justify-content:space-between;min-height:380px}
+.b-1 p{color:var(--gelo)}
+.b-2{grid-column:span 3;background:#fff;border:1px solid var(--linha)}
+.b-3{grid-column:span 3;background:linear-gradient(150deg,var(--azul),var(--azul-escuro));color:#fff}.b-3 p{color:var(--gelo)}
+.b-4{grid-column:span 3;background:#fff;border:1px solid var(--linha)}.b-4 p,.b-2 p{color:var(--texto)}
+.b-5{grid-column:span 3;background:var(--noite-2);color:#fff}.b-5 p{color:#9FB0D2}
+.b .icone{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.vidro{background:rgba(14,26,52,.72);border:1px solid rgba(143,182,255,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:var(--raio-m)}
+.resumo{padding:18px;font-size:14.5px;line-height:1.6;color:var(--gelo);position:relative}
+.resumo b{display:flex;align-items:center;gap:8px;color:var(--ceu);font-size:13.5px;font-weight:700;margin-bottom:8px}
+.brilho{position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+.funil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:auto}
+.funil div{display:flex;flex-direction:column;gap:6px}
+.funil span{font-size:11px;font-weight:800;color:#5A667F;text-transform:uppercase;letter-spacing:.04em}
+.funil i{height:34px;border-radius:9px;display:block}
+
+
+/* números do resumo do dia */
+.numeros{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.numeros div{padding:14px;border-radius:16px;background:rgba(143,182,255,.08);border:1px solid rgba(143,182,255,.16)}
+.numeros b{display:block;font-family:var(--fonte-titulo);font-size:34px;font-weight:800;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.numeros span{display:block;font-size:12.5px;line-height:1.3;color:#9FB0D2}
+.numeros div:last-child b{color:var(--ceu)}
+/* cartões menores do bento com cena */
+.bx{min-height:380px;padding:26px}
+.bx-cena{position:relative;height:200px;flex:none}
+.bx-texto{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.b-3::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(143,182,255,.45),transparent);pointer-events:none}
+.b-4{background:linear-gradient(180deg,#fff 0%,#F3F7FF 100%)}
+.b-5::after{content:"";position:absolute;left:-60px;bottom:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(51,92,255,.55),transparent);pointer-events:none;z-index:0}
+.b-5>*{position:relative;z-index:1}
+.pv{position:absolute;left:0;top:58px;display:flex;flex-direction:column;gap:14px}
+.pv::before{content:"";position:absolute;left:13px;top:16px;bottom:16px;width:2px;background:linear-gradient(180deg,#4FD39B,rgba(143,182,255,.25))}
+.pv-item{display:flex;gap:12px;align-items:center;position:relative}
+.pv-item b{display:block;font-size:13.5px;color:#fff}
+.pv-item span:not(.pv-bola){font-size:12px;color:#9FB0D2}
+.pv-bola{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:#0A1426;border:2px solid rgba(143,182,255,.45)}
+.pv-bola.ok{background:#0F7A55;border-color:#4FD39B}
+
+/* ---------- iara ---------- */
+.iara{padding:var(--e10) 0;background:radial-gradient(70% 60% at 80% 30%,#14275A 0%,var(--noite) 70%);overflow:hidden}
+.iara .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:var(--e8);align-items:center}
+.iara .titulo{font-size:clamp(38px,5vw,64px)}
+.capacidades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:var(--e6);background:rgba(143,182,255,.14);border:1px solid rgba(143,182,255,.14);border-radius:var(--raio-l);overflow:hidden}
+.capacidades div{background:rgba(7,15,32,.92);padding:22px;display:flex;flex-direction:column;gap:6px}
+.capacidades b{font-family:var(--fonte-titulo);font-size:18px;font-weight:800}
+.capacidades span{color:#9FB0D2;font-size:14.5px;line-height:1.55;text-align:justify;hyphens:auto}
+.celular{width:300px;height:610px;margin:0 auto;border-radius:50px;background:#0B1530;padding:12px;box-shadow:0 0 0 2px rgba(143,182,255,.25),0 60px 120px -30px rgba(0,0,0,.85),0 0 140px -30px rgba(51,92,255,.6)}
+.tela{width:100%;height:100%;border-radius:40px;overflow:hidden;background:#F2F5FB;display:flex;flex-direction:column}
+.tela-topo{background:var(--noite-2);padding:36px 16px 14px;display:flex;align-items:center;gap:10px;color:#fff}
+.tela-topo span.av{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--azul),var(--ceu));display:grid;place-items:center}
+.conversa{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:9px;font-size:13px;line-height:1.45;overflow:hidden}
+.bolha{max-width:84%;padding:9px 12px;border-radius:15px}
+.bolha.cli{align-self:flex-end;background:var(--azul);color:#fff;border-bottom-right-radius:4px}
+.bolha.ia{align-self:flex-start;background:#fff;color:var(--tinta);border-bottom-left-radius:4px;box-shadow:0 2px 6px rgba(10,20,38,.06)}
+.digitando{align-self:flex-start;background:#fff;border-radius:15px;padding:11px 14px;display:flex;gap:4px}
+.digitando i{width:6px;height:6px;border-radius:50%;background:#9FB0D2;animation:pulo 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pulo{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.anexo{align-self:flex-start;width:84%;background:#fff;color:var(--tinta);border:1px solid var(--linha);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center}
+
+/* ---------- como funciona ---------- */
+.passos{padding:var(--e10) 0;background:#fff}
+.trilha{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.trilha-linha{position:absolute;left:28px;right:28px;top:28px;height:2px;background:var(--linha)}
+.trilha-linha i{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--ceu),var(--azul))}
+.passo{position:relative;display:flex;flex-direction:column;gap:12px}
+.passo .bola{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--noite-2);color:var(--ceu);font-family:var(--fonte-titulo);font-weight:800;font-size:20px;box-shadow:0 0 0 6px #fff}
+.passo h3{margin:6px 0 0;font-family:var(--fonte-titulo);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.passo p{margin:0;color:var(--texto);font-size:15.5px;text-align:justify;hyphens:auto}
+
+/* ---------- para quem (horizontal) ---------- */
+.paraquem{background:var(--noite);overflow:hidden}
+.paraquem-dentro{display:flex;flex-direction:column;gap:var(--e7);padding:var(--e10) 0}
+.faixa{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-left:max(var(--e6),calc((100vw - var(--largura))/2 + var(--e6)));padding-right:var(--e6);scroll-padding-left:max(var(--e6),calc((100vw - var(--largura))/2 + var(--e6)))}
+.faixa::-webkit-scrollbar{display:none}
+.seg{scroll-snap-align:start}
+.setas{display:flex;gap:10px}
+.setas button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(143,182,255,.3);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.setas button:hover{background:rgba(255,255,255,.12)}
+.faixa{display:flex;gap:18px}
+.seg{flex:0 0 400px;min-height:520px;border-radius:var(--raio-l);position:relative;overflow:hidden;display:flex;flex-direction:column;color:#fff;background:#081127;border:1px solid rgba(143,182,255,.16);isolation:isolate}
+.seg::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--brilho)}
+.seg::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.07;background-image:radial-gradient(rgba(255,255,255,.8) 1px,transparent 1px);background-size:3px 3px}
+.seg-cena{position:relative;flex:none;height:250px}
+.seg-texto{margin-top:auto;padding:8px 28px 28px;display:flex;flex-direction:column;gap:8px}
+.seg h3{margin:0;font-family:var(--fonte-titulo);font-size:30px;font-weight:800;letter-spacing:-.02em}
+.seg p{margin:0;font-size:15px;line-height:1.55;color:#C7D5F2;text-align:justify;hyphens:auto}
+.seg-topo{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 0}
+.seg-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(143,182,255,.14);border:1px solid rgba(143,182,255,.28);color:var(--ceu)}
+.seg small{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--ceu)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tags span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:rgba(143,182,255,.1);border:1px solid rgba(143,182,255,.2);color:#DCE7FF}
+.w{position:absolute;background:rgba(255,255,255,.96);color:var(--tinta);border-radius:16px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);padding:12px 14px;font-size:12.5px;line-height:1.4}
+.w.v{background:rgba(14,26,52,.78);color:#fff;border:1px solid rgba(143,182,255,.25);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.w b{font-weight:800}
+.w .mudo{color:#5A667F;font-size:11.5px}.w.v .mudo{color:#9FB0D2}
+.itens .lin span,.itens .lin b{white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px}
+.lin{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.etp{display:flex;gap:6px;margin-top:8px}.etp i{flex:1;height:6px;border-radius:6px;background:#E1E7F0}.etp i.f{background:linear-gradient(90deg,var(--ceu),var(--azul))}
+.agenda{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+.agenda i{height:22px;border-radius:6px;background:rgba(143,182,255,.12)}.agenda i.o{background:linear-gradient(140deg,#5A80FF,#335CFF)}.agenda i.c{background:rgba(143,182,255,.35)}
+.flutua{animation:flutua 6s ease-in-out infinite}.flutua.d1{animation-delay:-2s}.flutua.d2{animation-delay:-4s}
+@keyframes flutua{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.circulo{width:230px;height:230px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 30% 25%,#B8D0FF,#5A80FF 45%,var(--azul));color:#04102B;font-family:var(--fonte-titulo);font-weight:800;font-size:25px;line-height:1.1;text-decoration:none;box-shadow:0 30px 80px -20px rgba(51,92,255,.9);transition:transform .35s var(--easing)}
+.circulo:hover{transform:scale(1.06) rotate(-4deg)}
+
+/* ---------- planos ---------- */
+.planos{padding:var(--e10) 0;background:linear-gradient(180deg,#fff 0%,#EEF3FF 100%)}
+.ciclo{display:inline-flex;gap:4px;padding:5px;border-radius:var(--raio-pill);background:#fff;border:1px solid var(--linha)}
+.ciclo button{min-height:44px;padding:0 20px;border:0;border-radius:var(--raio-pill);background:none;font:inherit;font-weight:700;font-size:15px;color:var(--texto);cursor:pointer}
+.ciclo button[aria-pressed=true]{background:var(--noite-2);color:#fff}
+.ciclo small{color:var(--azul);font-weight:800;margin-left:6px}.ciclo button[aria-pressed=true] small{color:var(--ceu)}
+.grade-planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:var(--e6);align-items:stretch}
+.plano{position:relative;background:#fff;border:1px solid var(--linha);border-radius:var(--raio-l);padding:30px 26px;display:flex;flex-direction:column;gap:14px}
+.plano.top{background:var(--noite-2);color:#fff;border-color:var(--noite-2);box-shadow:0 40px 80px -40px rgba(51,92,255,.8)}
+.plano .tag{position:absolute;top:-13px;left:26px;background:var(--azul);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:var(--raio-pill)}
+.plano h3{margin:0;font-family:var(--fonte-titulo);font-size:26px;font-weight:800;letter-spacing:-.02em}
+.plano .quem{margin:0;font-size:14.5px;color:var(--texto)}.plano.top .quem,.plano.top .nota{color:#B9C7E6}
+.plano .valor{font-family:var(--fonte-titulo);font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.plano .valor small{font-family:var(--fonte-texto);font-size:15px;font-weight:600;letter-spacing:0;color:var(--texto)}.plano.top .valor small{color:#B9C7E6}
+.plano .nota{font-size:13px;color:var(--texto);min-height:20px}
+.plano .usu{padding:11px 14px;border-radius:14px;background:#EEF3FF;font-size:14px;font-weight:700}.plano.top .usu{background:rgba(143,182,255,.12)}
+.plano ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+.plano li{display:flex;gap:10px;align-items:flex-start}.plano li svg{flex:none;margin-top:4px}
+.plano .btn{margin-top:auto;width:100%}
+.implanta{margin-top:var(--e6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:26px 30px;border-radius:var(--raio-l);background:#fff;border:1px solid var(--linha)}
+.implanta h3{margin:0 0 6px;font-family:var(--fonte-titulo);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.implanta p{margin:0;max-width:640px;color:var(--texto);font-size:15px;line-height:1.6}
+.implanta .btn{color:var(--tinta);border-color:#D3DCEB}
+@media (max-width:640px){.implanta{padding:22px}.implanta .btn{width:100%}}
+@media (max-width:1000px){.grade-planos{grid-template-columns:minmax(0,1fr);max-width:520px}}
+@media (max-width:640px){.planos{padding:88px 0}.plano .valor{font-size:40px}}
+
+/* ---------- lista de espera ---------- */
+.lista{padding:var(--e10) 0;background:radial-gradient(90% 80% at 10% 0%,#E1EBFF 0%,var(--claro) 50%,#fff 100%)}
+.lista .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e8);align-items:start}
+.lista .titulo{font-size:clamp(38px,5vw,60px)}
+.cartao-form{background:#fff;border-radius:var(--raio-l);padding:34px;box-shadow:var(--sombra-card);border:1px solid var(--linha)}
+.grade-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.campo{display:flex;flex-direction:column;gap:7px}
+.campo label{font-size:13.5px;font-weight:700}
+.campo input,.campo select{height:52px;border-radius:14px;border:1px solid #D3DCEB;background:#F7F9FD;padding:0 16px;font-size:16px;font-family:inherit;color:var(--tinta);-webkit-appearance:none;appearance:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235A667F' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--azul);background:#fff;box-shadow:0 0 0 4px rgba(51,92,255,.15)}
+.aceite{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#37435A;line-height:1.5;cursor:pointer}
+.aceite input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--azul)}
+.alerta{margin:0;padding:12px 14px;border-radius:12px;background:var(--erro-claro);color:var(--erro);font-size:14px;font-weight:600}
+.etapas{display:flex;flex-direction:column;gap:14px;margin-top:var(--e5)}
+.etapas div{display:flex;gap:14px;align-items:center;font-weight:600}
+.etapas span{width:40px;height:40px;border-radius:12px;background:var(--noite-2);color:var(--ceu);display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800;flex:none}
+
+/* ---------- perguntas ---------- */
+.perguntas{padding:var(--e10) 0;background:#fff;border-top:1px solid #E8EDF6}
+.perguntas .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:var(--e8);align-items:start}
+.perguntas .titulo{font-size:clamp(38px,5vw,60px)}
+.pergunta{border-bottom:1px solid #DCE3EF}
+.pergunta button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 0;background:none;border:0;cursor:pointer;font-family:var(--fonte-titulo);font-size:21px;font-weight:700;color:var(--tinta);text-align:left;min-height:64px;letter-spacing:-.01em}
+.pergunta .sinal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:#EEF3FF;color:var(--azul);font-size:22px;transition:transform .3s var(--easing),background .3s,color .3s}
+.pergunta.aberta .sinal{transform:rotate(45deg);background:var(--azul);color:#fff}
+.resposta{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--easing)}
+.pergunta.aberta .resposta{grid-template-rows:1fr}
+.resposta>div{overflow:hidden}
+.resposta p{margin:0;padding:0 56px 24px 0;color:var(--texto);font-size:16px;line-height:1.7;text-align:justify;hyphens:auto}
+
+/* ---------- assinatura e rodapé ---------- */
+.assinatura{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--e10) 0}
+.assinatura .wrap{display:flex;flex-direction:column;align-items:center;gap:var(--e6)}
+.assinatura p.titulo{font-size:clamp(40px,6vw,84px);max-width:1000px;text-shadow:0 4px 40px rgba(5,11,24,.8)}
+.assinatura small{font-size:14px;font-weight:800;letter-spacing:.4em;color:var(--ceu)}
+.rodape{position:relative;z-index:1;background:#03070F;color:var(--mudo);padding:72px 0 calc(var(--sab) + 40px);border-top:1px solid rgba(143,182,255,.1)}
+.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
+.rodape-colunas{display:flex;flex-wrap:wrap;gap:56px}
+.rodape-colunas div{display:flex;flex-direction:column;gap:2px}
+.rodape-colunas b{color:#fff;font-size:15px;font-weight:700;margin-bottom:8px}
+.rodape a{color:#B9C7E6;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.rodape a:hover{color:#fff}
+.rodape-base{margin-top:48px;padding-top:22px;border-top:1px solid rgba(143,182,255,.1);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* ---------- animação de entrada (o GSAP controla; sem JS, tudo aparece) ---------- */
+.js .surge{opacity:0;transform:translateY(40px)}
+
+/* ---------- tablet ---------- */
+@media (max-width:1000px){
+  .menu-links{display:none}
+  .ordem .wrap{grid-template-columns:minmax(0,1fr);align-content:end;padding-bottom:12vh}
+  .iara .wrap,.lista .wrap,.perguntas .wrap{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b-1,.b-2{grid-column:span 2;grid-row:auto}.b-3,.b-4,.b-5{grid-column:span 1}
+  .b-5{grid-column:span 2}
+  .trilha{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}.trilha-linha{display:none}
+}
+/* ---------- celular (iPhone e Android) ---------- */
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .menu-acoes .btn{display:none}
+  .hamb{display:grid}
+  .capa{padding-top:calc(var(--sat) + 120px)}
+  .capa-botoes .btn{width:100%}
+  .texto{font-size:16.5px}
+  .ordem-textos{height:260px}
+  .ordem-passo p{font-size:16px}
+  .bento,.trilha{grid-template-columns:minmax(0,1fr)}
+  .b-1,.b-2,.b-3,.b-4,.b-5{grid-column:span 1}
+  .b-1{min-height:420px}
+  .b{padding:24px}
+  .capacidades{grid-template-columns:minmax(0,1fr)}
+  .celular{width:260px;height:530px;border-radius:44px}
+  .faixa{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 18px 12px;scrollbar-width:none}
+  .faixa::-webkit-scrollbar{display:none}
+  .seg{flex-basis:86%;min-height:0;scroll-snap-align:center}
+  .seg-cena{height:244px}
+  .seg-texto{padding:0 22px 22px}.seg h3{font-size:26px}
+  .circulo{width:180px;height:180px;font-size:21px}
+  .cartao-form{padding:24px}
+  .grade-form{grid-template-columns:minmax(0,1fr)}
+  .pergunta button{font-size:18px}
+  .resposta p{padding-right:0}
+  .produto,.iara,.passos,.lista,.perguntas{padding:88px 0}
+  .paraquem-dentro{padding:88px 0}
+  .setas{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .surge{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<!-- cena 3D: partículas que viram o logo -->
+<div class="luz-fundo" aria-hidden="true"></div>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<!-- ================= MENU ================= -->
+<header class="menu" id="menu">
+  <div class="menu-barra">
+    <a class="marca" href="#inicio" aria-label="Trium, voltar ao início">
+      <svg width="30" height="26" viewBox="0 0 470 405" aria-hidden="true"><polygon fill="#FFFFFF" points="234,0 277,74 138,317 51,317"/><polygon fill="#335CFF" points="284,88 470,405 382,405 245,162"/><polygon fill="#8FB6FF" points="38,332 327,332 366,405 0,405"/></svg>
+      <b>trium</b>
+    </a>
+    <nav class="menu-links" aria-label="Seções">
+      <a href="#produto">Produto</a><a href="#iara">Iara</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="menu-acoes">
+      <a class="btn btn-luz" href="#lista">Quero ser avisado</a>
+      <button class="hamb" id="abrirMenu" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="gaveta-fechar" id="fecharMenu" type="button" aria-label="Fechar menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a class="item" href="#produto">Produto</a><a class="item" href="#iara">Iara</a><a class="item" href="#planos">Planos</a><a class="item" href="#perguntas">Perguntas</a>
+  <a class="btn btn-luz" href="#lista">Quero ser avisado</a>
+</div>
+
+<main>
+<!-- ================= CAPA ================= -->
+<section class="secao escura capa" id="inicio">
+  <div class="wrap">
+    <span class="selo surge"><span>Jan. 2027</span>O CRM com IA da Trium está chegando</span>
+    <h1 class="titulo surge">Cada cliente<br><span class="destaque">no lugar certo.</span></h1>
+    <p class="texto surge">Seu WhatsApp, seu funil e uma IA que atende por você. Tudo num lugar só.</p>
+    <div class="capa-botoes surge">
+      <a class="btn btn-luz" href="#lista">Quero ser avisado <svg class="seta" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-vidro" href="#ordem">Ver como funciona</a>
+    </div>
+    <div class="rolar surge" aria-hidden="true"><i></i>Role para organizar</div>
+  </div>
+</section>
+
+<!-- ================= HOJE → COM A TRIUM (fixada) ================= -->
+<section class="secao escura ordem" id="ordem" aria-label="Tudo no lugar certo">
+  <div class="wrap">
+    <div class="ordem-textos">
+      <div class="ordem-passo">
+        <span class="numero">01 · HOJE</span>
+        <h2 class="titulo">Mensagens<br>por todo lado.</h2>
+        <p>Cliente sem resposta, conversa perdida em vários celulares e proposta que nunca sai.</p>
+      </div>
+      <div class="ordem-passo">
+        <span class="numero">02 · COM A IARA</span>
+        <h2 class="titulo">Uma IA que<br><span class="destaque">organiza.</span></h2>
+        <p>A Iara responde na hora, entende o pedido e coloca cada cliente no lugar certo do funil.</p>
+      </div>
+      <div class="ordem-passo">
+        <span class="numero">03 · COM A TRIUM</span>
+        <h2 class="titulo">Tudo no<br><span class="destaque">lugar certo.</span></h2>
+        <p>Atendimento, funil, proposta e pós-venda no mesmo lugar. Sua equipe só precisa fechar.</p>
+      </div>
+      <div class="ordem-barra" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    </div>
+    <svg class="ordem-logo-estatico" viewBox="0 0 470 405" aria-hidden="true"><polygon fill="#FFFFFF" points="234,0 277,74 138,317 51,317"/><polygon fill="#335CFF" points="284,88 470,405 382,405 245,162"/><polygon fill="#8FB6FF" points="38,332 327,332 366,405 0,405"/></svg>
+  </div>
+</section>
+
+<!-- ================= PRODUTO ================= -->
+<section class="secao produto" id="produto">
+  <div class="wrap">
+    <div class="cabeca">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span class="chapeu surge" style="color:var(--azul)">O produto</span>
+        <h2 class="titulo surge">O CRM que <span class="destaque-escuro">trabalha junto</span> com a sua equipe.</h2>
+      </div>
+      <p class="texto surge">Cada conversa vira oportunidade. Cada oportunidade tem dono, próximo passo e histórico.</p>
+    </div>
+    <div class="bento">
+      <article class="b b-1 surge">
+        <div class="brilho" style="right:-90px;bottom:-130px;width:440px;height:440px;background:radial-gradient(closest-side,rgba(51,92,255,.75),rgba(51,92,255,0))"></div>
+        <div style="position:relative;display:flex;flex-direction:column;gap:12px">
+          <span class="chapeu" style="color:var(--ceu)">Resumo do dia</span>
+          <h3 style="font-size:clamp(30px,3vw,40px);line-height:1.05">Toda manhã, o que importa. <span style="color:var(--ceu)">Sem abrir planilha.</span></h3>
+        </div>
+        <div class="numeros" aria-hidden="true"><div><b>12</b><span>clientes novos</span></div><div><b>4</b><span>propostas</span></div><div><b>2</b><span>negociações paradas</span></div></div>
+        <div class="vidro resumo"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Escrito pela Iara</b>Bom dia! Ontem entraram 12 clientes e 4 viraram propostas. Duas negociações estão paradas há 3 dias: vale ligar hoje.</div>
+      </article>
+      
+      <article class="b b-3 bx surge">
+        <div class="bx-cena" aria-hidden="true">
+          <div class="w flutua" style="left:0;right:34px;top:0">
+            <div class="lin"><b>Proposta P-0412</b><span class="chip" style="background:#E8EFFF;color:#1A3FD0">v2</span></div>
+            <div style="display:flex;flex-direction:column;gap:5px;margin-top:9px">
+              <div class="lin"><span class="mudo">Tenda piramidal 10 × 10 m</span><b>2 un</b></div>
+              <div class="lin"><span class="mudo">Montagem e frete</span><b>1</b></div>
+              <div class="lin" style="border-top:1px solid #E1E7F0;padding-top:6px;margin-top:2px"><span>Total</span><b style="font-size:15px">R$ 18.500</b></div>
+            </div>
+          </div>
+          <div class="w v flutua d1" style="right:0;left:70px;top:132px;display:flex;gap:10px;align-items:center"><span style="width:30px;height:30px;border-radius:9px;background:rgba(143,182,255,.2);display:grid;place-items:center;flex:none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE7FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><b>Cliente abriu o link</b><div class="mudo">há 2 min · link seguro</div></div></div>
+        </div>
+        <div class="bx-texto"><h3>Proposta em minutos</h3><p>Modelos com seus produtos e um link seguro para o cliente abrir.</p></div>
+      </article>
+      <article class="b b-4 bx surge">
+        <div class="bx-cena" aria-hidden="true">
+          <div class="w flutua" style="left:0;right:40px;top:0;background:#F5F7FB;box-shadow:none;border:1px solid #E1E7F0">
+            <div class="lin"><b>Rafaela M.</b><span class="chip" style="background:#FDE8E8;color:#B42323">perdido</span></div>
+            <div class="mudo" style="margin-top:4px">Motivo: preço · há 30 dias</div>
+          </div>
+          <svg style="position:absolute;left:26px;top:70px" width="30" height="46" viewBox="0 0 30 46" fill="none" stroke="#8FB6FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"><path d="M6 2c0 22 4 30 18 38"/><path d="M18 40h7v-7" stroke-dasharray="0"/></svg>
+          <div class="w flutua d1" style="left:40px;right:0;top:112px;background:#335CFF;color:#fff"><span style="font-size:11px;color:#DCE7FF">Iara · retomou a conversa</span><div style="margin-top:3px">Oi, Rafaela! Saiu uma condição nova para o seu evento.</div></div>
+        </div>
+        <div class="bx-texto"><h3>Recupera quem não fechou</h3><p>O cliente perdido volta para a conversa na hora certa.</p></div>
+      </article>
+      <article class="b b-5 bx surge">
+        <div class="bx-cena" aria-hidden="true">
+          <div class="pv">
+            <div class="pv-item"><span class="pv-bola ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Venda fechada</b><span>hoje</span></div></div>
+            <div class="pv-item"><span class="pv-bola"></span><div><b>“Como foi a entrega?”</b><span>em 7 dias</span></div></div>
+            <div class="pv-item"><span class="pv-bola"></span><div><b>Hora de oferecer de novo</b><span>em 30 dias</span></div></div>
+          </div>
+          <div class="w flutua d2" style="right:0;top:6px;width:170px;display:flex;gap:9px;align-items:center;padding:10px 12px"><span style="width:28px;height:28px;border-radius:9px;background:#E8EFFF;display:grid;place-items:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/></svg></span><div><b style="font-size:12px">Lembrete</b><div class="mudo" style="font-size:11px">ligar para Carlos A.</div></div></div>
+        </div>
+        <div class="bx-texto"><h3>Pós-venda que lembra</h3><p>A Trium avisa quando é hora de falar com o cliente de novo.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IARA ================= -->
+<section class="secao escura iara" id="iara">
+  <div class="wrap">
+    <div>
+      <span class="chapeu surge" style="color:var(--ceu)">Conheça a Iara</span>
+      <h2 class="titulo surge" style="margin-top:18px">Ela atende. <span class="destaque">Você fecha.</span></h2>
+      <p class="texto surge" style="color:#B9C7E6;margin-top:20px">A Iara cuida da primeira conversa e entrega o cliente pronto. Quem negocia e decide é sempre a sua equipe.</p>
+    </div>
+    <div class="celular surge" role="img" aria-label="Conversa de exemplo da Iara no WhatsApp">
+      <div class="tela">
+        <div class="tela-topo"><span class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></span><div style="display:flex;flex-direction:column;line-height:1.3"><b style="font-size:14px">Iara · Trium</b><span style="color:var(--ceu);font-size:11px;font-weight:700">online agora</span></div></div>
+        <div class="conversa" id="conversa">
+          <div class="bolha cli">Oi! Preciso de orçamento para um evento de 120 pessoas.</div>
+          <div class="bolha ia">Claro! Me conta a data e a cidade que eu já preparo as opções.</div>
+          <div class="bolha cli" style="display:flex;align-items:center;gap:8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span style="flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.55);min-width:60px"></span><span style="font-size:11px">0:12</span></div>
+          <div class="digitando" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="bolha ia">Entendi pelo áudio: 14 de março, em Goiânia. Enviei a proposta com duas opções.</div>
+          <div class="anexo"><span style="width:34px;height:40px;border-radius:8px;background:#E8EFFF;display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg></span><div style="display:flex;flex-direction:column;line-height:1.3"><b style="font-size:12px">Proposta · 2 opções</b><span style="font-size:11px;color:#5A667F">toque para abrir</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= PARA QUEM (horizontal) ================= -->
+<section class="secao escura paraquem" id="para-quem">
+  <div class="paraquem-dentro">
+    <div class="wrap cabeca" style="margin-bottom:0">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span class="chapeu" style="color:var(--ceu)">Para quem é</span>
+        <h2 class="titulo">Começa pequena. <span class="destaque">Cresce com você.</span></h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;align-items:flex-start"><p class="texto" style="color:#B9C7E6;max-width:420px">Para empresas que vendem pelo WhatsApp e querem parar de perder cliente no caminho.</p><div class="setas"><button type="button" data-rolar="-1" aria-label="Ver segmento anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-rolar="1" aria-label="Ver próximo segmento"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    </div>
+    <div class="faixa" id="faixa">
+      <article class="seg" style="--brilho:radial-gradient(90% 70% at 85% 10%,rgba(51,92,255,.55),transparent 65%),radial-gradient(60% 50% at 0% 100%,rgba(143,182,255,.18),transparent 70%)">
+        <div class="seg-topo"><span class="seg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V5l6 4v12z"/><path d="M7 17h2M11 17h2M15 17h2"/></svg></span><small>01</small></div>
+        <div class="seg-cena" aria-hidden="true">
+          <div class="w flutua" style="left:24px;right:70px;top:22px"><div class="lin"><b>Pedido #4821</b><span class="chip" style="background:#E8EFFF;color:#1A3FD0">em produção</span></div><div class="mudo" style="margin-top:4px">Representante · Ana Paula</div><div class="etp"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+          <div class="w v flutua d1 itens" style="right:22px;left:56px;top:124px"><div class="lin"><span>Itens do orçamento</span><b>3</b></div><div style="display:flex;flex-direction:column;gap:5px;margin-top:8px"><div class="lin"><span class="mudo">Lona de PVC 900 g/m²</span><b>48 m²</b></div><div class="lin"><span class="mudo">Estrutura galvanizada</span><b>12 un</b></div></div></div>
+        </div>
+        <div class="seg-texto"><h3>Indústria</h3><p>Orçamento técnico, representantes e pós-venda acompanhados do pedido à entrega.</p><div class="tags"><span>Representantes</span><span>Pedido</span><span>Pós-venda</span></div></div>
+      </article>
+
+      <article class="seg" style="--brilho:radial-gradient(90% 70% at 15% 5%,rgba(143,182,255,.45),transparent 65%),radial-gradient(70% 60% at 100% 100%,rgba(51,92,255,.35),transparent 70%)">
+        <div class="seg-topo"><span class="seg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2H7.5a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><small>02</small></div>
+        <div class="seg-cena" aria-hidden="true">
+          <div class="w flutua" style="left:24px;width:210px;top:20px;border-bottom-left-radius:4px"><span class="mudo">Cliente</span><div style="margin-top:2px">Ainda tem aquele modelo em azul?</div></div>
+          <div class="w flutua d1" style="right:24px;width:200px;top:96px;background:#335CFF;color:#fff;border-bottom-right-radius:4px"><span style="font-size:11px;color:#DCE7FF">Iara · agora</span><div style="margin-top:2px">Tem sim! Separei 2 unidades para você.</div></div>
+          <div class="w v flutua d2" style="left:24px;right:40px;top:184px;display:flex;gap:10px;align-items:center"><span style="width:32px;height:32px;border-radius:10px;background:#E2F6EC;display:grid;place-items:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F7A55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><div><b>Cliente voltou a comprar</b><div class="mudo">3ª compra no ano</div></div></div>
+        </div>
+        <div class="seg-texto"><h3>Comércio</h3><p>Resposta na hora pelo WhatsApp e cliente que volta a comprar.</p><div class="tags"><span>WhatsApp</span><span>Recompra</span><span>Etiquetas</span></div></div>
+      </article>
+
+      <article class="seg" style="--brilho:radial-gradient(80% 60% at 90% 90%,rgba(51,92,255,.5),transparent 65%),radial-gradient(60% 50% at 10% 0%,rgba(143,182,255,.2),transparent 70%)">
+        <div class="seg-topo"><span class="seg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><small>03</small></div>
+        <div class="seg-cena" aria-hidden="true">
+          <div class="w v flutua" style="left:24px;right:24px;top:20px"><div class="lin"><b>Agenda da semana</b><span class="mudo">seg – sex</span></div><div class="agenda"><i class="o"></i><i></i><i class="c"></i><i class="o"></i><i></i><i></i><i class="c"></i><i class="o"></i><i></i><i class="o"></i></div></div>
+          <div class="w flutua d1" style="left:60px;right:24px;top:150px"><div class="lin"><b>Proposta aprovada</b><span class="chip" style="background:#E2F6EC;color:#0F7A55">✓ aceita</span></div><div class="mudo" style="margin-top:4px">Manutenção mensal · 12 meses</div></div>
+        </div>
+        <div class="seg-texto"><h3>Serviços</h3><p>Agenda, proposta e acompanhamento num fluxo só, sem planilha.</p><div class="tags"><span>Agenda</span><span>Contrato</span><span>Recorrência</span></div></div>
+      </article>
+
+      <article class="seg" style="--brilho:radial-gradient(90% 70% at 50% 0%,rgba(90,128,255,.55),transparent 65%),radial-gradient(60% 50% at 100% 100%,rgba(143,182,255,.2),transparent 70%)">
+        <div class="seg-topo"><span class="seg-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L3 19h18z"/><path d="M12 3v16M7.5 11h9"/></svg></span><small>04</small></div>
+        <div class="seg-cena" aria-hidden="true">
+          <div class="w flutua" style="left:24px;width:120px;top:20px;text-align:center;padding:0;overflow:hidden"><div style="background:#335CFF;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;padding:6px 0">MARÇO</div><div style="font-family:var(--fonte-titulo);font-size:40px;font-weight:800;line-height:1.1;padding:4px 0 2px">14</div><div class="mudo" style="padding-bottom:8px">sábado</div></div>
+          <div class="w v flutua d1" style="left:160px;right:24px;top:26px"><span class="mudo">Local</span><div style="display:flex;gap:6px;align-items:center;margin-top:2px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><b>Goiânia, GO</b></div></div>
+          <div class="w flutua d2" style="left:24px;right:24px;top:150px"><div class="lin"><b>Estrutura 10 × 20 m</b><span class="mudo">120 pessoas</span></div><div class="etp"><i class="f"></i><i class="f"></i><i></i></div><div class="mudo" style="margin-top:6px">Proposta enviada pela Iara</div></div>
+        </div>
+        <div class="seg-texto"><h3>Locação e eventos</h3><p>Datas, medidas e locais organizados para responder antes do concorrente.</p><div class="tags"><span>Datas</span><span>Medidas</span><span>Locação</span></div></div>
+      </article>
+
+      <article class="seg" style="--brilho:radial-gradient(70% 60% at 50% 45%,rgba(51,92,255,.45),transparent 70%);align-items:center;justify-content:center;text-align:center;gap:22px;padding:28px">
+        <a class="circulo" href="#lista">Quero ser<br>avisado</a>
+        <p style="color:#C7D5F2;text-align:center;max-width:260px">Vagas para as primeiras empresas no lançamento de janeiro de 2027.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANOS ================= -->
+<section class="secao planos" id="planos">
+  <div class="wrap">
+    <div class="cabeca" style="margin-bottom:0">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <span class="chapeu surge" style="color:var(--azul)">Planos</span>
+        <h2 class="titulo surge">CRM e Iara <span class="destaque-escuro">numa mensalidade só.</span></h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+        <p class="texto surge" style="color:var(--texto);max-width:420px">Escolha pelo tamanho da equipe. O WhatsApp oficial já vem ativado na implantação.</p>
+        <div class="ciclo surge" role="group" aria-label="Forma de pagamento"><button type="button" data-ciclo="m" aria-pressed="true">Mensal</button><button type="button" data-ciclo="a" aria-pressed="false">Anual <small>−10%</small></button></div>
+      </div>
+    </div>
+    <div class="grade-planos">
+      <article class="plano surge">
+        <h3>Básico</h3><p class="quem">Equipe pequena começando no CRM.</p>
+        <div class="valor" data-m="397" data-a="357">R$ 397<small> /mês</small></div>
+        <div class="nota" data-m="Pré-pago, sem fidelidade" data-a="R$ 4.284 no ano, à vista ou em até 12x">Pré-pago, sem fidelidade</div>
+        <div class="usu" data-m="3 usuários inclusos · usuário a mais R$ 69" data-a="3 usuários inclusos · usuário a mais R$ 62">3 usuários inclusos · usuário a mais R$ 69</div>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Até 1.000 leads ativos</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Iara atende 150 clientes por mês</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>1 número de WhatsApp oficial</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Até 2 funis e resumo do dia</li></ul>
+        <a class="btn btn-vidro" href="#lista" style="color:var(--tinta);border-color:#D3DCEB">Quero ser avisado</a>
+      </article>
+      <article class="plano top surge">
+        <span class="tag">Mais indicado</span>
+        <h3>Intermediário</h3><p class="quem">Equipe com gestor, metas e várias frentes.</p>
+        <div class="valor" data-m="647" data-a="582">R$ 647<small> /mês</small></div>
+        <div class="nota" data-m="Pré-pago, sem fidelidade" data-a="R$ 6.984 no ano, à vista ou em até 12x">Pré-pago, sem fidelidade</div>
+        <div class="usu" data-m="5 usuários inclusos · usuário a mais R$ 59" data-a="5 usuários inclusos · usuário a mais R$ 53">5 usuários inclusos · usuário a mais R$ 59</div>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Até 10.000 leads ativos</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Iara atende 300 clientes por mês</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>2 números de WhatsApp oficial</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Equipes e funil por equipe</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Iara envia a proposta e transcreve áudios</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8FB6FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Envio em massa e painel completo</li></ul>
+        <a class="btn btn-luz" href="#lista">Quero ser avisado</a>
+      </article>
+      <article class="plano surge">
+        <h3>Enterprise</h3><p class="quem">Operação grande ou integrada ao ERP.</p>
+        <div class="valor" data-m="1.490" data-a="1.341">R$ 1.490<small> /mês</small></div>
+        <div class="nota" data-m="Pré-pago, sem fidelidade" data-a="R$ 16.092 no ano, à vista ou em até 12x">Pré-pago, sem fidelidade</div>
+        <div class="usu" data-m="10 usuários inclusos · usuário a mais R$ 49" data-a="10 usuários inclusos · usuário a mais R$ 44">10 usuários inclusos · usuário a mais R$ 49</div>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Até 100.000 leads ativos</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Iara atende 800 clientes por mês</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>5 números de WhatsApp oficial</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Integração com ERP, sob escopo</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Suporte prioritário com responsável</li></ul>
+        <a class="btn btn-vidro" href="#lista" style="color:var(--tinta);border-color:#D3DCEB">Falar com a gente</a>
+      </article>
+    </div>
+    <div class="implanta surge">
+      <div><h3>Implantação sob medida</h3><p>A gente conecta o WhatsApp oficial, configura a Iara com o jeito de atender da sua empresa e treina a equipe. O valor é combinado na conversa, conforme o tamanho da operação.</p></div>
+      <a class="btn btn-vidro" href="#lista">Falar com a gente</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LISTA DE ESPERA ================= -->
+<section class="secao lista" id="lista">
+  <div class="wrap">
+    <div>
+      <span class="chapeu surge" style="color:var(--azul)">Lista de espera</span>
+      <h2 class="titulo surge" style="margin-top:18px">Seja uma das primeiras empresas a ter <span class="destaque-escuro">tudo no lugar certo.</span></h2>
+      <p class="texto surge" style="color:var(--texto);margin-top:20px">Quem entra na lista conhece a Trium antes de todo mundo e é chamado primeiro em janeiro de 2027.</p>
+      <div class="etapas surge">
+        <div><span>1</span>Cadastro em menos de um minuto</div>
+        <div><span>2</span>Novidades antes do lançamento</div>
+        <div><span style="background:var(--azul);color:#fff">3</span>Prioridade em janeiro de 2027</div>
+      </div>
+    </div>
+    <div class="cartao-form surge">
+      <form id="form" novalidate style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;flex-direction:column;gap:4px"><b style="font-family:var(--fonte-titulo);font-size:26px;letter-spacing:-.02em">Quero ser avisado</b><span style="color:#5A667F;font-size:14.5px">Sem custo e sem compromisso.</span></div>
+        <div class="grade-form">
+          <div class="campo"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
+          <div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" required></div>
+          <div class="campo"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+          <div class="campo"><label for="f-whats">WhatsApp</label><input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(62) 99999-9999" required></div>
+          <div class="campo"><label for="f-seg">Segmento</label><select id="f-seg" name="segmento" required><option value="">Selecione</option><option>Indústria</option><option>Comércio</option><option>Serviços</option><option>Locação e eventos</option><option>Construção</option><option>Outro</option></select></div>
+          <div class="campo"><label for="f-eq">Vendedores na equipe</label><select id="f-eq" name="equipe" required><option value="">Selecione</option><option>1 a 3</option><option>4 a 10</option><option>11 a 30</option><option>Mais de 30</option></select></div>
+        </div>
+        <label class="aceite" for="f-lgpd"><input id="f-lgpd" name="lgpd" type="checkbox" required><span>Aceito receber comunicações da Trium e concordo com a <a href="#politica">Política de Privacidade</a>.</span></label>
+        <p class="alerta" id="alerta" role="alert" hidden></p>
+        <button class="btn btn-luz" type="submit" id="enviar" style="width:100%">Quero ser avisado</button>
+      </form>
+      <div id="sucesso" hidden style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+        <span style="width:60px;height:60px;border-radius:18px;background:linear-gradient(140deg,var(--azul),var(--ceu));display:grid;place-items:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+        <b style="font-family:var(--fonte-titulo);font-size:30px;letter-spacing:-.02em" id="sucessoTitulo">Você está na lista!</b>
+        <p style="margin:0;color:var(--texto);font-size:16px;line-height:1.6">Vamos avisar por e-mail e por WhatsApp quando a Trium estiver chegando. Enquanto isso, acompanhe no Instagram <b>@triumsistemas</b>.</p>
+        <button type="button" id="outro" style="border:0;background:none;color:var(--azul);font:inherit;font-weight:700;cursor:pointer;padding:10px 0;min-height:44px">Cadastrar outra pessoa</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PERGUNTAS ================= -->
+<section class="secao perguntas" id="perguntas">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <span class="chapeu surge" style="color:var(--azul)">Perguntas frequentes</span>
+      <h2 class="titulo surge">Pergunta.<br><span class="destaque-escuro">A gente responde.</span></h2>
+      <p class="texto surge" style="color:var(--texto)">Ficou com alguma dúvida? Chame a gente no Instagram @triumsistemas.</p>
+    </div>
+    <div style="border-top:1px solid #DCE3EF" id="listaPerguntas"></div>
+  </div>
+</section>
+
+<!-- ================= ASSINATURA ================= -->
+<section class="secao escura assinatura" id="final">
+  <div class="wrap">
+    <p class="titulo surge">Tudo está conectado. <span class="destaque">Só faltava encontrar o lugar certo.</span></p>
+    <small class="surge">TRIUM · JANEIRO 2027</small>
+    <a class="btn btn-luz surge" href="#lista">Quero ser avisado</a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape" id="politica">
+  <div class="wrap">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:320px">
+      <a class="marca" href="#inicio"><svg width="30" height="26" viewBox="0 0 470 405" aria-hidden="true"><polygon fill="#FFFFFF" points="234,0 277,74 138,317 51,317"/><polygon fill="#335CFF" points="284,88 470,405 382,405 245,162"/><polygon fill="#8FB6FF" points="38,332 327,332 366,405 0,405"/></svg><b>trium</b></a>
+      <span style="font-size:14.5px;line-height:1.6">CRM com IA para empresas que vendem pelo WhatsApp e querem crescer.</span>
+    </div>
+    <div class="rodape-colunas">
+      <div><b>Produto</b><a href="#produto">Recursos</a><a href="#iara">Iara</a><a href="#para-quem">Para quem</a><a href="#planos">Planos</a></div>
+      <div><b>Ajuda</b><a href="#perguntas">Perguntas</a><a href="#politica">Privacidade</a><span style="min-height:40px;display:inline-flex;align-items:center">[E-MAIL DE CONTATO]</span></div>
+      <div><b>Siga</b><a href="https://www.instagram.com/triumsistemas">Instagram</a></div>
+    </div>
+  </div>
+  <div class="wrap rodape-base"><span>© 2026 Trium Sistemas · [CNPJ]</span><span>Feito em Goiás</span></div>
+</footer>
+
+<!-- Bibliotecas: Three.js (cena 3D) e GSAP + ScrollTrigger (rolagem). Uma linha cada. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* =========================================================
+   CONFIGURAÇÃO
+   FORM_ENDPOINT: endereço que recebe o cadastro (POST JSON).
+   Vazio = o formulário só confirma na tela (modo demonstração).
+   ========================================================= */
+const FORM_ENDPOINT = '';
+
+(function () {
+  'use strict';
+  const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const celular = window.matchMedia('(max-width: 640px)').matches;
+
+  /* ---------- menu: fundo ao rolar e gaveta no celular ---------- */
+  const menu = document.getElementById('menu');
+  const gaveta = document.getElementById('gaveta');
+  const abrir = document.getElementById('abrirMenu');
+  window.addEventListener('scroll', () => menu.classList.toggle('rolou', window.scrollY > 40), { passive: true });
+  function fecharGaveta() { gaveta.classList.remove('aberta'); abrir.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+  abrir.addEventListener('click', () => { gaveta.classList.add('aberta'); abrir.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; });
+  document.getElementById('fecharMenu').addEventListener('click', fecharGaveta);
+  gaveta.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharGaveta));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharGaveta(); });
+
+  /* ---------- perguntas (acordeão) ---------- */
+  const perguntas = [
+    ['Quando a Trium chega?', 'Em janeiro de 2027. Quem está na lista de espera é chamado primeiro.'],
+    ['Quanto custa?', 'Os planos vão de R$ 397 a R$ 1.490 por mês, com usuários inclusos e a Iara já dentro. No anual, a mensalidade sai 10% mais barata. A implantação é combinada na conversa, conforme a sua operação.'],
+    ['As mensagens do WhatsApp têm custo?', 'As mensagens que a empresa inicia, como campanhas e lembretes, são cobradas pela Meta, direto no cartão da sua empresa. A Trium não cobra nada a mais por isso.'],
+    ['Preciso do WhatsApp oficial?', 'Sim. Usamos a plataforma oficial da Meta, que protege o seu número contra bloqueios. A gente ajuda em toda a conexão.'],
+    ['A Iara substitui o vendedor?', 'Não. Ela cuida da primeira conversa e das propostas dentro do limite que você definir. Negociar e fechar continua com a sua equipe.']
+  ];
+  const lista = document.getElementById('listaPerguntas');
+  perguntas.forEach(([q, r], i) => {
+    const el = document.createElement('div');
+    el.className = 'pergunta' + (i === 0 ? ' aberta' : '');
+    el.innerHTML = '<button type="button" aria-expanded="' + (i === 0) + '"><span></span><span class="sinal" aria-hidden="true">+</span></button><div class="resposta"><div><p></p></div></div>';
+    el.querySelector('button span').textContent = q;
+    el.querySelector('p').textContent = r;
+    el.querySelector('button').addEventListener('click', () => {
+      const aberta = el.classList.toggle('aberta');
+      el.querySelector('button').setAttribute('aria-expanded', aberta);
+    });
+    lista.appendChild(el);
+  });
+
+  /* ---------- planos: mensal ou anual ---------- */
+  const botoesCiclo = document.querySelectorAll('[data-ciclo]');
+  botoesCiclo.forEach(b => b.addEventListener('click', () => {
+    const c = b.dataset.ciclo;
+    botoesCiclo.forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.plano .valor').forEach(v => { v.firstChild.textContent = 'R$ ' + v.dataset[c]; });
+    document.querySelectorAll('.plano .nota, .plano .usu').forEach(n => { n.textContent = n.dataset[c]; });
+  }));
+
+  /* ---------- formulário da lista de espera ---------- */
+  const form = document.getElementById('form');
+  const alerta = document.getElementById('alerta');
+  const sucesso = document.getElementById('sucesso');
+  sucesso.style.display = 'none';
+  function erro(msg) { alerta.textContent = msg; alerta.hidden = false; }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form).entries());
+    const v = k => (d[k] || '').trim();
+    if (!v('nome') || !v('empresa') || !v('segmento') || !v('equipe')) return erro('Preencha todos os campos para entrar na lista.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return erro('Confira o e-mail: ele parece incompleto.');
+    if (v('whatsapp').replace(/\D/g, '').length < 10) return erro('Informe o WhatsApp com DDD.');
+    if (!form.lgpd.checked) return erro('Para continuar, marque a concordância com a Política de Privacidade.');
+    alerta.hidden = true;
+    const botao = document.getElementById('enviar');
+    botao.disabled = true; botao.textContent = 'Enviando…';
+    try {
+      if (FORM_ENDPOINT) {
+        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, lgpd: true, origem: 'site', enviado_em: new Date().toISOString() }) });
+        if (!r.ok) throw new Error('falha');
+      }
+      document.getElementById('sucessoTitulo').textContent = 'Você está na lista, ' + v('nome').split(' ')[0] + '!';
+      form.style.display = 'none'; sucesso.style.display = 'flex';
+    } catch (_) {
+      erro('Não conseguimos enviar agora. Tente de novo em alguns minutos.');
+    } finally { botao.disabled = false; botao.textContent = 'Quero ser avisado'; }
+  });
+  document.getElementById('outro').addEventListener('click', () => { form.reset(); sucesso.style.display = 'none'; form.style.display = 'flex'; });
+
+  /* =========================================================
+     CENA 3D: partículas soltas que viram o logo da Trium
+     ========================================================= */
+  const cena3D = { progresso: 0, opacidade: 1, ativo: true, centro: false, desenhar: null };
+  (function montarCena() {
+    const canvas = document.getElementById('cena');
+    let gl = null;
+    try { gl = window.THREE && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')); } catch (_) {}
+    if (!gl) { // sem WebGL: luz em CSS e logo estático na seção da ordem
+      canvas.remove();
+      const luz = document.createElement('div'); luz.className = 'fallback-luz'; document.body.prepend(luz);
+      document.querySelector('.ordem-logo-estatico').style.cssText = 'display:block;width:min(70%,420px);margin:0 auto';
+      return;
+    }
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
+    const pr = Math.min(window.devicePixelRatio || 1, celular ? 1.5 : 1.75); // limita a resolução: 60 fps em aparelho médio
+    renderer.setPixelRatio(pr);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.z = 10;
+
+    // pontos sorteados dentro das três peças do logo (coordenadas do SVG 470 x 405)
+    const pecas = [
+      { pts: [[234, 0], [277, 74], [138, 317], [51, 317]], cor: new THREE.Color('#FFFFFF') },
+      { pts: [[284, 88], [470, 405], [382, 405], [245, 162]], cor: new THREE.Color('#335CFF') },
+      { pts: [[38, 332], [327, 332], [366, 405], [0, 405]], cor: new THREE.Color('#8FB6FF') }
+    ];
+    const tris = [];
+    pecas.forEach(p => {
+      const [a, b, c, d] = p.pts;
+      [[a, b, c], [a, c, d]].forEach(t => {
+        const area = Math.abs((t[1][0] - t[0][0]) * (t[2][1] - t[0][1]) - (t[2][0] - t[0][0]) * (t[1][1] - t[0][1])) / 2;
+        tris.push({ t, area, cor: p.cor });
+      });
+    });
+    const areaTotal = tris.reduce((s, t) => s + t.area, 0);
+    const N = celular ? 1800 : 4200;
+    const inicio = new Float32Array(N * 3), alvo = new Float32Array(N * 3), cores = new Float32Array(N * 3), aleat = new Float32Array(N);
+    const escala = celular ? 0.0072 : 0.0105;
+    for (let i = 0; i < N; i++) {
+      // sorteia uma peça proporcional à área e um ponto dentro do triângulo
+      let r = Math.random() * areaTotal, tri = tris[0];
+      for (const t of tris) { if ((r -= t.area) <= 0) { tri = t; break; } }
+      let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+      const [p0, p1, p2] = tri.t;
+      const x = p0[0] + u * (p1[0] - p0[0]) + v * (p2[0] - p0[0]);
+      const y = p0[1] + u * (p1[1] - p0[1]) + v * (p2[1] - p0[1]);
+      alvo[i * 3] = (x - 235) * escala; alvo[i * 3 + 1] = -(y - 202) * escala; alvo[i * 3 + 2] = (Math.random() - .5) * .25;
+      // início: espalhado numa nuvem larga e profunda
+      const raio = 1.5 + Math.pow(Math.random(), .7) * 5.5, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+      inicio[i * 3] = raio * Math.sin(ph) * Math.cos(th) * 1.5 + (celular ? 0 : 2.4); inicio[i * 3 + 1] = raio * Math.sin(ph) * Math.sin(th) * .85; inicio[i * 3 + 2] = raio * Math.cos(ph) * .6;
+      cores[i * 3] = tri.cor.r; cores[i * 3 + 1] = tri.cor.g; cores[i * 3 + 2] = tri.cor.b;
+      aleat[i] = Math.random();
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(alvo, 3));
+    geo.setAttribute('aInicio', new THREE.BufferAttribute(inicio, 3));
+    geo.setAttribute('aCor', new THREE.BufferAttribute(cores, 3));
+    geo.setAttribute('aAleat', new THREE.BufferAttribute(aleat, 1));
+    // shader: o movimento roda na placa de vídeo, não no processador
+    const mat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uProg: { value: 0 }, uTempo: { value: 0 }, uPr: { value: pr }, uTam: { value: celular ? 34 : 42 }, uOpac: { value: 1 } },
+      vertexShader: `
+        attribute vec3 aInicio; attribute vec3 aCor; attribute float aAleat;
+        uniform float uProg, uTempo, uPr, uTam; varying vec3 vCor; varying float vBrilho;
+        void main(){
+          float p = clamp(uProg * 1.35 - aAleat * .35, 0., 1.);
+          p = p * p * (3. - 2. * p);                                   // suaviza a chegada
+          vec3 solto = aInicio + vec3(sin(uTempo*.35 + aAleat*12.), cos(uTempo*.3 + aAleat*9.), sin(uTempo*.25 + aAleat*6.)) * .45;
+          vec3 ordem = position + vec3(0., sin(uTempo*1.2 + position.x*2.) * .025, 0.);
+          vec3 pos = mix(solto, ordem, p);
+          vec4 mv = modelViewMatrix * vec4(pos, 1.);
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = uTam * uPr * (mix(.8, 1., p) + aAleat*.45) / -mv.z;
+          vCor = mix(mix(vec3(.4,.55,1.), vec3(.75,.85,1.), aAleat), aCor, p);
+          vBrilho = mix(.85, 1., p);
+        }`,
+      fragmentShader: `
+        varying vec3 vCor; varying float vBrilho; uniform float uOpac;
+        void main(){
+          float d = length(gl_PointCoord - .5);
+          float a = smoothstep(.5, 0., d);
+          gl_FragColor = vec4(vCor, a * a * vBrilho * uOpac);
+        }`
+    });
+    const pontos = new THREE.Points(geo, mat);
+    const grupo = new THREE.Group(); grupo.add(pontos); scene.add(grupo);
+
+    // tamanho: acompanha a tela com intervalo para não pesar ao girar o celular
+    let larg = 0, alt = 0, tempoRedim;
+    function redimensionar() {
+      larg = window.innerWidth; alt = window.innerHeight;
+      renderer.setSize(larg, alt, false); camera.aspect = larg / alt; camera.updateProjectionMatrix();
+    }
+    redimensionar();
+    window.addEventListener('resize', () => { clearTimeout(tempoRedim); tempoRedim = setTimeout(redimensionar, 150); });
+
+    // mouse: o logo acompanha de leve o cursor (no celular, só o balanço automático)
+    const mouse = { x: 0, y: 0, ax: 0, ay: 0 };
+    if (!celular) window.addEventListener('pointermove', e => { mouse.x = (e.clientX / larg - .5) * 2; mouse.y = (e.clientY / alt - .5) * 2; }, { passive: true });
+
+    // posição do logo: à direita no computador, acima do texto no celular
+    function posicaoLogo() { if (cena3D.centro) return { x: 0, y: larg > 1000 ? 0 : 0.6 }; return larg > 1000 ? { x: 2.2, y: 0 } : { x: 0, y: 1.55 }; }
+    const pos = { x: 0, y: 0 };
+
+    const relogio = new THREE.Clock();
+    let rodando = false;
+    function quadro() {
+      if (!cena3D.ativo || document.hidden) { rodando = false; return; }
+      const t = relogio.getElapsedTime();
+      mat.uniforms.uTempo.value = t;
+      mat.uniforms.uProg.value += (cena3D.progresso - mat.uniforms.uProg.value) * .14;
+      mat.uniforms.uOpac.value += (cena3D.opacidade - mat.uniforms.uOpac.value) * .1;
+      mouse.ax += (mouse.x - mouse.ax) * .05; mouse.ay += (mouse.y - mouse.ay) * .05;
+      const alvoPos = posicaoLogo(), prog = mat.uniforms.uProg.value;
+      pos.x += (alvoPos.x * prog - pos.x) * .06; pos.y += (alvoPos.y * prog - pos.y) * .06;
+      grupo.position.x = pos.x; grupo.position.y = pos.y;
+      grupo.rotation.y = mouse.ax * .35 + Math.sin(t * .3) * .12 * (celular ? 1.6 : 1);
+      grupo.rotation.x = mouse.ay * .2 + Math.cos(t * .25) * .05;
+      renderer.render(scene, camera);
+      requestAnimationFrame(quadro);
+    }
+    cena3D.desenhar = function () { if (!rodando && cena3D.ativo) { rodando = true; relogio.getDelta(); requestAnimationFrame(quadro); } };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) cena3D.desenhar(); });
+    if (reduzido) { cena3D.progresso = 1; mat.uniforms.uProg.value = 1; }
+    cena3D.desenhar();
+  })();
+
+  /* =========================================================
+     ANIMAÇÕES DE ROLAGEM (GSAP + ScrollTrigger)
+     Regra: cada movimento guia o olho e nunca atrapalha a leitura.
+     ========================================================= */
+  if (!window.gsap || !window.ScrollTrigger) { document.documentElement.classList.remove('js'); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (reduzido) { // sem animação: tudo visível, logo já montado
+    gsap.set('.surge', { opacity: 1, y: 0 });
+    gsap.set('.ordem-passo', { autoAlpha: 0 }); gsap.set('.ordem-passo:nth-child(3)', { autoAlpha: 1 }); gsap.set('.ordem-barra i', { scaleX: 1 });
+    return;
+  }
+
+  // 1. Capa: entrada em cascata (0,9 s, rápido o bastante para não fazer esperar)
+  gsap.to('.capa .surge', { opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .09, delay: .15 });
+
+  // 2. Hoje → com a Trium: a seção fica parada e UMA linha do tempo controla
+  //    textos, barra e partículas juntos (nada se sobrepõe, nada fica parado).
+  //    Escala: 3 unidades = 3 passos. Troca de texto: sai em 0,15 e entra 0,05 depois.
+  ScrollTrigger.config({ ignoreMobileResize: true }); // a barra do navegador no celular não faz a seção pular
+  const passos = gsap.utils.toArray('.ordem-passo');
+  const barras = gsap.utils.toArray('.ordem-barra i');
+  const logo = { p: .1 };
+  const tlOrdem = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: '#ordem', start: 'top top', end: () => '+=' + window.innerHeight * 2.4, pin: true, scrub: .5, anticipatePin: 1, invalidateOnRefresh: true }
+  });
+  // partículas: soltas → se aproximam → logo completo um pouco antes do fim
+  tlOrdem.to(logo, { p: .35, duration: 1, onUpdate: () => { cena3D.progresso = logo.p; } }, 0)
+    .to(logo, { p: .75, duration: 1, onUpdate: () => { cena3D.progresso = logo.p; } }, 1)
+    .to(logo, { p: 1, duration: .6, ease: 'power1.out', onUpdate: () => { cena3D.progresso = logo.p; } }, 2)
+  // barra: um segmento por passo
+    .to(barras[0], { scaleX: 1, duration: 1 }, 0)
+    .to(barras[1], { scaleX: 1, duration: 1 }, 1)
+    .to(barras[2], { scaleX: 1, duration: .8 }, 2)
+  // textos: troca limpa, sem os dois títulos na tela ao mesmo tempo
+    .to(passos[0], { autoAlpha: 0, y: -24, duration: .15, ease: 'power1.in' }, .85)
+    .fromTo(passos[1], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .2, ease: 'power2.out' }, 1.05)
+    .to(passos[1], { autoAlpha: 0, y: -24, duration: .15, ease: 'power1.in' }, 1.85)
+    .fromTo(passos[2], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .2, ease: 'power2.out' }, 2.05)
+    .to({}, { duration: .4 }, 2.6); // respiro final: o logo pronto fica um instante na tela
+  // na capa, as partículas já começam a se aproximar (de 0 a 0,1)
+  ScrollTrigger.create({ trigger: '.capa', start: 'top top', end: 'bottom top', onUpdate: s => { if (s.isActive) cena3D.progresso = s.progress * .1; } });
+
+  // a cena só desenha quando aparece (capa, ordem, final): economiza bateria
+  ['.capa', '#ordem', '#final'].forEach(sel => ScrollTrigger.create({
+    trigger: sel, start: 'top bottom', end: 'bottom top',
+    onToggle: () => {
+      const visivel = ['.capa', '#ordem', '#final'].some(s => { const r = document.querySelector(s).getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; });
+      cena3D.ativo = visivel; if (visivel) cena3D.desenhar();
+    }
+  }));
+  // no final, o logo volta inteiro e mais discreto atrás da assinatura
+  ScrollTrigger.create({ trigger: '#final', start: 'top 80%', end: 'bottom top', onEnter: () => { cena3D.progresso = 1; cena3D.opacidade = .45; cena3D.centro = true; }, onLeaveBack: () => { cena3D.opacidade = 1; cena3D.centro = false; } });
+
+  // 3. Entradas das seções: sobe 40 px e aparece, em cascata dentro do grupo
+  gsap.utils.toArray('.secao:not(.capa)').forEach(sec => {
+    const itens = sec.querySelectorAll('.surge');
+    if (!itens.length) return;
+    gsap.to(itens, { opacity: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .08, scrollTrigger: { trigger: sec, start: 'top 75%' } });
+  });
+
+  // 4. Conversa da Iara: as mensagens chegam uma a uma, como no WhatsApp
+  const bolhas = gsap.utils.toArray('#conversa > *');
+  gsap.set(bolhas, { opacity: 0, y: 14 });
+  const tlConversa = gsap.timeline({ scrollTrigger: { trigger: '#iara', start: 'top 55%' } });
+  bolhas.forEach((b, i) => {
+    if (b.classList.contains('digitando')) {
+      tlConversa.to(b, { opacity: 1, y: 0, duration: .25 }, '+=.3').to(b, { opacity: 0, height: 0, padding: 0, margin: 0, duration: .2 }, '+=.9');
+    } else {
+      tlConversa.to(b, { opacity: 1, y: 0, duration: .35, ease: 'back.out(1.6)' }, i === 0 ? '+=.1' : '+=.45');
+    }
+  });
+
+
+  // 6. Para quem: cartões deslizam com o dedo ou com os botões (sem prender a rolagem)
+  const faixa = document.getElementById('faixa');
+  document.querySelectorAll('[data-rolar]').forEach(b => b.addEventListener('click', () => faixa.scrollBy({ left: +b.dataset.rolar * 420, behavior: 'smooth' })));
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
