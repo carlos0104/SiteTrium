@@ -163,12 +163,15 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:700}
 .q-azul{background:linear-gradient(150deg,#4C74FF 0%,#335CFF 40%,#1C3FC4 100%)}
 .q-ceu{background:linear-gradient(160deg,#E4ECFF 0%,#CFDDFF 100%)}
 .q-navy{background:radial-gradient(80% 90% at 85% 10%,#22408F 0%,var(--navy) 60%)}
+.so-cel{display:none}
 .flutua{position:absolute;bottom:28px;border-radius:16px;box-shadow:0 0 0 1px rgba(10,20,38,.06),0 30px 60px -18px rgba(5,11,24,.55)}
 .fl-dir{right:28px;width:38%}
 .lado .recorte{width:60%;border-radius:14px 14px 0 0}.fl-lado{right:20px;bottom:auto;top:54%;transform:translateY(-50%);width:36%}.fl-esq{left:28px;width:52%}.fl-esq-p{left:28px;width:34%}
 @media (max-width:900px){.bloco,.bloco.inv{grid-template-columns:minmax(0,1fr);gap:36px}.bloco.inv .txt{order:0}.blocos{gap:96px;margin-top:56px}}
-@media (max-width:640px){.quadro{padding:28px 0 0 28px;border-radius:22px}.quadro .recorte{border-radius:12px 0 0 0}
-.flutua{bottom:16px;border-radius:12px}.fl-dir{right:14px;width:64%}.lado .recorte{width:100%;border-radius:12px 0 0 0}.fl-lado{position:relative;display:block;top:auto;right:auto;transform:none;width:86%;margin:14px 14px 18px auto}.fl-esq,.fl-esq-p{left:14px;width:58%}.so-desk{display:none}
+@media (max-width:640px){.quadro{padding:20px;border-radius:22px}
+.quadro .recorte,.lado .recorte{width:100%;border-radius:14px}
+.flutua,.fl-lado{position:relative;display:block;top:auto;right:auto;bottom:auto;left:auto;transform:none;width:100%;margin:12px 0 0;border-radius:14px}
+.so-desk{display:none}
 .blocos{gap:80px}.bloco .txt p{font-size:17px}.bloco li{font-size:16px}}
 </style>
 <section class="secao produto" id="produto">
@@ -178,20 +181,22 @@ h2{font-size:clamp(32px,3.6vw,48px);font-weight:700}
       <article class="bloco revela">
         <div class="txt"><h3>Atendimento no WhatsApp com termômetro de venda</h3><p>Todas as conversas centralizadas, cada uma com vendedor responsável, histórico completo e probabilidade de fechamento.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Fila de leads e distribuição entre vendedores</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Termômetro de intenção: frio, morno, quente, fervendo</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Proposta e cadastro do cliente ao lado da conversa</li></ul></div>
         <figure class="quadro q-azul lado">
-          <img class="recorte" src="img/r-atend-m.webp" width="970" height="996" loading="lazy" alt="Conversa aberta com a Construtora Horizonte: pedido de tenda, orçamento enviado pela vendedora e o cliente negociando">
+          <img class="recorte" src="img/r-atend-m.webp" width="970" height="1056" loading="lazy" alt="Conversa aberta com a Construtora Horizonte: pedido de tenda, orçamento enviado pela vendedora e o cliente negociando">
           <img class="flutua fl-lado" src="img/r-termo.webp" width="648" height="624" loading="lazy" alt="Termômetro de venda em 50, quente, com os pontos que somaram e tiraram">
         </figure>
       </article>
       <article class="bloco revela inv">
         <div class="txt"><h3>Resumo diário elaborado pela Iara</h3><p>Todas as manhãs, os pontos que exigem atenção: clientes aguardando retorno, negociações paradas e o volume em negociação.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Negociações paradas e clientes sem resposta</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Orçamentos abertos e sem follow-up</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Produtos mais vendidos e principais motivos de perda</li></ul></div>
         <figure class="quadro q-ceu">
-          <picture><source media="(max-width:640px)" srcset="img/r-resumo-m.webp" width="780" height="1130"><img class="recorte" src="img/r-resumo-d.webp" width="1800" height="935" loading="lazy" alt="Resumo do dia: 18 em atendimento, R$ 4 milhões em orçamentos abertos, 4 na fila e o texto da Iara com os pontos de atenção"></picture>
+          <picture><source media="(max-width:640px)" srcset="img/r-resumo-m.webp" width="732" height="576"><img class="recorte" src="img/r-resumo-d.webp" width="1800" height="935" loading="lazy" alt="Resumo do dia: 18 em atendimento, R$ 4 milhões em orçamentos abertos, 4 na fila e o texto da Iara com os pontos de atenção"></picture>
+          <img class="flutua so-cel" src="img/r-resumo-m2.webp" width="663" height="704" loading="lazy" alt="Texto do resumo do dia escrito pela Iara, com os pontos de atenção da equipe">
         </figure>
       </article>
       <article class="bloco revela">
         <div class="txt"><h3>Relatórios claros para a gestão</h3><p>Faturamento, vendas, ticket médio e funil completo, por vendedor e por origem.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Painel atualizado a cada minuto</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Vendas por vendedor e comissão</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#335CFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Exportação em PDF para reuniões</li></ul></div>
         <figure class="quadro q-navy">
-          <picture><source media="(max-width:640px)" srcset="img/r-painel-m.webp" width="780" height="878"><img class="recorte" src="img/r-painel-d.webp" width="1800" height="651" loading="lazy" alt="Painel de vendas: faturamento, vendas feitas, ticket médio, em aberto, venda e aluguel e o funil de recebidos até ganhos"></picture>
+          <picture><source media="(max-width:640px)" srcset="img/r-painel-m.webp" width="732" height="508"><img class="recorte" src="img/r-painel-d.webp" width="1800" height="651" loading="lazy" alt="Painel de vendas: faturamento, vendas feitas, ticket médio, em aberto, venda e aluguel e o funil de recebidos até ganhos"></picture>
+          <img class="flutua so-cel" src="img/r-painel-m2.webp" width="732" height="526" loading="lazy" alt="Funil: 145 recebidos, 76 com coleta da Iara concluída, 145 assumidos por vendedor e 31 ganhos">
         </figure>
       </article>
     </div>
